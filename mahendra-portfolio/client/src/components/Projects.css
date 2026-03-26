@@ -1,0 +1,57 @@
+.projects-section { background: var(--dark-bg); }
+.proj-list { display: flex; flex-direction: column; }
+.proj-row {
+  display: grid; grid-template-columns: 80px 1fr 200px;
+  gap: 3rem; align-items: start;
+  padding: 3.5rem 0; border-top: 1px solid var(--dark-border);
+  border-radius: 8px; position: relative; transition: all 0.2s ease;
+}
+.proj-row:last-child { border-bottom: 1px solid var(--dark-border); }
+.proj-row:hover {
+  background-color: rgba(91, 158, 245, 0.03);
+}
+.proj-row > * { position: relative; z-index: 1; }
+.proj-n { font-family: var(--font-serif); font-size: 3.5rem; font-weight: 700; color: var(--dark-border); line-height: 0.9; transition: all 0.2s ease; }
+.proj-row:hover .proj-n { color: var(--accent-primary); }
+.proj-name {
+  font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700;
+  color: var(--light-text); margin-bottom: 0.8rem; transition: all 0.3s ease;
+  letter-spacing: -0.01em;
+}
+.proj-row:hover .proj-name { color: var(--accent-primary); }
+.proj-desc {
+  font-size: 0.95rem; color: var(--muted-text); line-height: 1.8;
+  font-weight: 400; max-width: 540px; margin-bottom: 1.2rem;
+}
+.proj-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.p-tag {
+  font-size: 0.75rem; letter-spacing: 0.05em; color: var(--muted-text);
+  background: transparent; padding: 0.35rem 0.85rem;
+  border-radius: 4px; transition: all 0.2s ease; border: 1px solid var(--dark-border);
+  font-weight: 500;
+}
+.proj-row:hover .p-tag {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+.proj-meta { text-align: right; padding-top: 0.4rem; }
+.proj-date { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-text); font-weight: 500; }
+.proj-arrow {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 6px;
+  border: 1px solid var(--dark-border); color: var(--muted-text);
+  font-size: 1rem; margin-top: 0.8rem;
+  transition: all 0.3s ease; cursor: pointer;
+}
+.proj-row:hover .proj-arrow {
+  background: var(--accent-primary);
+  color: var(--dark-bg);
+  border-color: var(--accent-primary);
+  transform: translateX(4px);
+}
+
+@media (max-width: 900px) {
+  .proj-row { grid-template-columns: 1fr; gap: 1rem; }
+  .proj-n, .proj-meta { display: none; }
+  .proj-row::after { left: -1.5rem; right: -1.5rem; }
+}

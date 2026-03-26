@@ -1,0 +1,18 @@
+.footer {
+  background: var(--dark-bg);
+  border-top: 1px solid var(--dark-border);
+  padding: 2rem 6rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;
+  font-size: 0.75rem; color: var(--muted-text); letter-spacing: 0.08em; font-weight: 500;
+}
+.footer a {
+  color: var(--accent-primary); text-decoration: none; transition: all 0.2s ease;
+}
+.footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .footer { flex-direction: column; text-align: center; padding: 1.5rem; }
+}

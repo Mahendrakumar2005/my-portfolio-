@@ -1,0 +1,43 @@
+.ach-section { background: var(--dark-bg); }
+.ach-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+.ach-card {
+  display: flex; align-items: center; gap: 2rem;
+  background: var(--dark-card); border: 1px solid var(--dark-border);
+  border-radius: 8px; padding: 2rem 2.2rem;
+  transition: all 0.2s ease;
+}
+.ach-card:hover {
+  background: var(--dark-card);
+  border-color: var(--accent-primary);
+}
+.ach-icon-wrap {
+  width: 56px; height: 56px; border-radius: 6px;
+  background: var(--dark-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; flex-shrink: 0;
+  color: var(--accent-primary);
+}
+.ach-body { flex: 1; }
+.ach-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem; font-weight: 700; color: var(--light-text);
+  margin-bottom: 0.4rem; letter-spacing: -0.01em;
+}
+.ach-sub {
+  font-size: 0.85rem; color: var(--muted-text); line-height: 1.6;
+  font-weight: 400;
+}
+.ach-date {
+  font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--accent-primary); white-space: nowrap; font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .ach-card { padding: 1.5rem 1.8rem; gap: 1.5rem; }
+}
+
+@media (max-width: 600px) {
+  .ach-card { flex-wrap: wrap; gap: 1rem; }
+  .ach-date { width: 100%; order: 3; }
+  .ach-icon-wrap { width: 48px; height: 48px; font-size: 1.2rem; }
+}

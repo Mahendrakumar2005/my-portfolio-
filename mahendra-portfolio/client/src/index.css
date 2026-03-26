@@ -1,0 +1,82 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --dark-bg:    #0a0e27;
+  --dark-card:  #141829;
+  --dark-border: #1f2540;
+  --light-text: #e8eaed;
+  --muted-text: #a0a4ae;
+  --accent-primary: #5b9ef5;
+  --accent-secondary: #4a90e2;
+  --success: #06d6a0;
+  --warning: #f3a711;
+  --error: #ef476f;
+  --gray-700: #212529;
+  --gray-600: #495057;
+  --gray-400: #adb5bd;
+  --gray-200: #e9ecef;
+  --font-serif: 'Georgia', serif;
+  --font-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:  'Fira Code', 'Courier New', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark-bg);
+  color: var(--light-text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  cursor: auto;
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Reveal animation ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-d1 { transition-delay: 0.15s; }
+.reveal-d2 { transition-delay: 0.3s; }
+.reveal-d3 { transition-delay: 0.45s; }
+
+/* ── Section base ── */
+.section { padding: 8rem 6rem; }
+.section-sm { padding: 4.5rem 6rem; }
+
+.s-label {
+  font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--accent-primary); margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.s-label::before {
+  content: ''; width: 24px; height: 1px;
+  background: var(--accent-primary);
+}
+.s-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 600; line-height: 1.2;
+  color: var(--light-text); margin-bottom: 3.5rem;
+  letter-spacing: -0.01em;
+}
+.s-title em { 
+  font-style: normal;
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .section, .section-sm { padding: 5rem 2rem; }
+  .s-label { margin-bottom: 1rem; }
+  .s-title { margin-bottom: 2.5rem; }
+}

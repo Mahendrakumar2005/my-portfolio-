@@ -1,0 +1,29 @@
+.edu-section { background: var(--dark-bg); }
+.edu-list { display: flex; flex-direction: column; }
+.edu-row {
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 3rem; padding: 2.5rem 0;
+  border-top: 1px solid var(--dark-border); align-items: center;
+  transition: all 0.2s ease;
+}
+.edu-row:last-child { border-bottom: 1px solid var(--dark-border); }
+.edu-row:hover { background-color: #5b9ef505; }
+.edu-school {
+  font-family: var(--font-serif);
+  font-size: 1.4rem; font-weight: 700; color: var(--light-text); margin-bottom: 0.4rem;
+  letter-spacing: -0.01em;
+}
+.edu-deg { font-size: 0.9rem; color: var(--muted-text); font-weight: 400; }
+.edu-place { font-size: 0.75rem; letter-spacing: 0.08em; color: var(--accent-primary); margin-top: 0.5rem; font-weight: 500; }
+.edu-right { text-align: right; }
+.edu-score {
+  font-family: var(--font-serif);
+  font-size: 2.8rem; font-weight: 700; color: var(--accent-primary); line-height: 1;
+}
+.edu-unit { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted-text); margin-top: 0.3rem; font-weight: 600; }
+.edu-period { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-text); margin-top: 0.6rem; font-weight: 500; }
+
+@media (max-width: 600px) {
+  .edu-row { grid-template-columns: 1fr; gap: .8rem; }
+  .edu-right { text-align: left; }
+}
